@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="pt-pt">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="" type="image/x-icon">
+    <title>Sistema de Votos</title>
+    <link rel="stylesheet" href="remixicon/remixicon.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <div class="logo-container">
+            <h2 class="logo">Votos Digitais</h2>
+        </div>
+        <nav class="navigation">
+            <button class="btnlogin-popup"><i class="ri-admin-fill"></i>Administradores</button>
+
+            <button class="btnloginStudent-popup"><i class="ri-graduation-cap-fill"></i> Estudantes</button>
+
+
+
+        </nav>
+    </header>
+
+
+    <main>
+        <section id="presentation-section">
+            <h2>Conheça nosso Sistema de Votos</h2>
+
+            <p>Bem-vindo ao Sistema de Votos, uma plataforma inovadora que visa facilitar o processo de votação para
+                estudantes, professores e administradores. Nosso sistema foi desenvolvido com foco na simplicidade,
+                segurança e eficiência.</p>
+
+            <p>Aqui, os estudantes podem participar de eleições para representantes estudantis, votar em propostas de
+                melhoria para a instituição e expressar sua opinião de forma democrática. Os administradores têm acesso
+                a ferramentas poderosas para gerenciar eleições, garantindo que o processo seja transparente e justo.
+            </p>
+
+            <p>Explore nossos recursos e descubra como o Sistema de Votos pode tornar a democracia ainda mais acessível
+                e eficaz em sua instituição.</p>
+        </section>
+
+        <!-- Outras seções podem ser adicionadas aqui -->
+
+        <section id="apresentacao">
+            <h2 class="animated-title">Apresentação do Sistema</h2>
+            <p>O sistema de votos é uma plataforma online projetada para facilitar o processo de votação em diversos
+                contextos, desde eleições estudantis até processos decisórios corporativos. Nosso objetivo é promover a
+                participação democrática e fornecer uma maneira conveniente e segura para os usuários expressarem suas
+                opiniões e escolhas.</p>
+            <p>Acreditamos na importância da participação ativa dos cidadãos em processos democráticos. Ao utilizar
+                tecnologia avançada, tornamos o processo de votação mais acessível, eliminando barreiras geográficas e
+                promovendo a transparência e a confiabilidade do sistema.</p>
+        </section>
+
+        <section id="recursos">
+            <h2 class="animated-title">Recursos Principais</h2>
+            <p>Nosso sistema de votos oferece uma variedade de recursos, incluindo votação online segura e protegida,
+                acompanhamento em tempo real dos resultados e relatórios detalhados pós-eleição. Além disso,
+                implementamos medidas robustas de segurança para proteger a integridade das votações e garantir a
+                confiança dos usuários.</p>
+            <p>Nossos recursos foram projetados para tornar o processo de votação mais conveniente, eficiente e
+                transparente para os usuários. Com a votação online, os eleitores podem votar facilmente a qualquer hora
+                e de qualquer lugar, enquanto o acompanhamento em tempo real dos resultados fornece uma visão imediata
+                do progresso da eleição.</p>
+        </section>
+
+        <section id="beneficios">
+            <h2 class="animated-title">Benefícios para os Usuários</h2>
+            <p>Ao utilizar nosso sistema de votos, os usuários podem desfrutar de uma série de benefícios, incluindo
+                maior transparência e integridade nas eleições, redução de custos e recursos associados à votação
+                tradicional, além de uma experiência de votação mais acessível e inclusiva para todos os participantes.
+            </p>
+            <p>Nosso sistema pode ser adaptado para uma variedade de contextos, incluindo eleições estudantis, eleições
+                acadêmicas, processos de tomada de decisões administrativas e muito mais. Ele oferece flexibilidade e
+                personalização para atender às necessidades específicas e garantir uma experiência de votação positiva
+                para todos os envolvidos.</p>
+        </section>
+
+        <section id="seguranca">
+            <h2 class="animated-title">Segurança e Confiança</h2>
+            <p>Implementamos rigorosas medidas de segurança para proteger a integridade das votações e garantir a
+                confiança dos usuários em nosso sistema. Isso inclui criptografia de ponta a ponta e autenticação de
+                dois fatores.</p>
+        </section>
+
+        <section id="suporte">
+            <h2 class="animated-title">Suporte e Acessibilidade</h2>
+            <p>Oferecemos suporte abrangente aos usuários, incluindo tutoriais detalhados, documentação extensiva e
+                assistência técnica dedicada. Nossa equipe de suporte está disponível para ajudar os usuários em todas
+                as etapas do processo de votação, garantindo uma experiência tranquila e sem problemas.</p>
+        </section>
+
+
+        <!--Admin Form-->
+
+        <div class="wrapperAdmin">
+
+            <span class="icon-close"><i class="ri-close-fill"></i></span>
+
+            <!--formulário login-->
+
+            <div class="form-box login">
+                <h2>Login</h2>
+                <form action="../back-end/login_administrador.php" method="post">
+
+                    <div class="input-box">
+                        <span class="icon">
+                            <i class="ri-id-card-fill"></i></span>
+                        <input type="text" id="cod_administrador" name="cod_administrador" required>
+                        <label>Código de Administrador</label>
+                    </div>
+
+                    <div class="input-box">
+                        <span class="icon"><i class="ri-lock-fill"></i></span>
+                        <input type="password" id="senha" name="senha" pattern="^.{7}$" required>
+                        <label>Password</label>
+                    </div>
+
+                    <div class="remember-forgot">
+                        <a href="#">Esqueceste-te da palavra-passe?</a>
+                    </div>
+
+                    <button type="submit" class="btn" id="login" name="login">Login</button>
+
+                </form>
+            </div>
+        </div>
+
+        <!--Estudante Form-->
+        <div class="wrapperStudent">
+
+            <span class="icon-closeStudent"><i class="ri-close-fill"></i></span>
+
+            <!--formulário login-->
+
+            <div class="form-box login">
+                <h2>Login</h2>
+                <form action="../back-end/login_estudante.php" method="post">
+
+                    <div class="input-box">
+                        <span class="icon">
+                            <i class="ri-id-card-fill"></i></span>
+                        <input type="text" id="cod_estudante" name="cod_estudante" pattern="^\d{9}$" required>
+                        <label>Código de Estudante</label>
+                    </div>
+
+                    <div class="input-box">
+                        <span class="icon"><i class="ri-lock-fill"></i></span>
+                        <input type="password" id="senha" name="senha" pattern="^.{7}$" required>
+                        <label>Password</label>
+                    </div>
+
+                    <div class="remember-forgot">
+                        <a href="#">Esqueceste-te da palavra-passe?</a>
+                    </div>
+
+                    <button type="submit" class="btn" id="login" name="login">Login</button>
+
+                    <div class="login-registo">
+                        <p>Não tens uma conta? <a href="#" class="registo-link">Regista-te</a>
+                        </p>
+                    </div>
+                </form>
+            </div>
+
+            <!--formulário cadastro-->
+
+            <div class="form-box registo">
+                <h2>Cadastro</h2>
+                <form action="../back-end/insert_estudante.php" method="post">
+
+                    <div class="input-box">
+                        <span class="icon">
+                            <i class="ri-id-card-fill"></i>
+                        </span>
+                        <input type="text" id="cod_estudante" name="cod_estudante" pattern="^\d{9}$" required>
+                        <label>Código de Estudante</label>
+                    </div>
+
+                    <div class="input-box">
+                        <span class="icon">
+                            <i class="ri-user-fill"></i>
+                        </span>
+                        <input type="text" id="nome" name="nome" required>
+                        <label>Nome</label>
+                    </div>
+
+                    <div class="input-box">
+                        <span class="icon"><i class="ri-lock-fill"></i></span>
+                        <input type="password" id="senha" name="senha" pattern="^.{7}$" required>
+                        <label>Password</label>
+                    </div>
+
+                    <div class="remember-forgot">
+                        <label>
+                            <input type="checkbox">Concordo com os termos e condições
+                        </label>
+                    </div>
+
+                    <button type="submit" class="btn" id="registar" name="registar">Registar</button>
+
+                    <div class="login-registo">
+                        <p> Já tens uma conta? <a href="#" class="login-link">Login</a></p>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+
+
+
+
+    </main>
+
+    <script>
+        const wrapperAdmin = document.querySelector('.wrapperAdmin');
+        const btnPopup = document.querySelector('.btnlogin-popup');
+        const iconClose = document.querySelector('.icon-close');
+
+        btnPopup.addEventListener('click', () => {
+            wrapperAdmin.classList.add('active-popup');
+        });
+
+        iconClose.addEventListener('click', () => {
+            wrapperAdmin.classList.remove('active-popup');
+        });
+
+        const wrapperStudent = document.querySelector('.wrapperStudent');
+        const loginLink = document.querySelector('.login-link');
+        const registoLink = document.querySelector('.registo-link');
+        const btnPopupStudent = document.querySelector('.btnloginStudent-popup');
+        const iconCloseStudent = document.querySelector('.icon-closeStudent');
+
+        registoLink.addEventListener('click', () => {
+            wrapperStudent.classList.add('active');
+        });
+
+        loginLink.addEventListener('click', () => {
+            wrapperStudent.classList.remove('active');
+        });
+
+        btnPopupStudent.addEventListener('click', () => {
+            wrapperStudent.classList.add('active-popup');
+        });
+
+        iconCloseStudent.addEventListener('click', () => {
+            wrapperStudent.classList.remove('active-popup');
+        });
+
+    </script>
+
+
+
+
+
+</body>
+
+</html>

@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="pt-pt">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestão de Eleições</title>
+    <link rel="stylesheet" href="remixicon/remixicon.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+       
+<header>
+    <h1 class="logo">Sistema de Votos</h1>
+    <nav class="navigation">
+            <a href="home_admin.html">Início</a>
+            <a href="#">Visualizar Eleições</a></li>
+            <a href="gerir_eleicoes.html">Gerir Eleições</a>
+            <a href="gerir_candidatos.html">Gerir Candidatos</a>
+        
+    </nav>
+</header>
+
+    <main>
+    <div class="container">
+        <h1>Gestão de Eleições</h1>
+        <a href="#" class="add-button">Adicionar Eleição</a>
+        <input type="text" id="pesquisa" placeholder="Pesquisar...">
+        <table id="tabela">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Data de Início</th>
+                    <th>Data de Término</th>
+                    <th>Descrição</th>
+                    <th>Status</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Linhas da tabela serão geradas dinamicamente pelo JavaScript -->
+            </tbody>
+        </table>
+    </div>
+
+    <div class="wrapperEleicao">
+        <span class="icon-closeEleicao"><i class="ri-close-fill"></i></span>
+
+        <div class="form-box registo">
+            <h2>Cadastro de Eleições</h2>
+            <form action="../back-end/criar_eleicao.php" method="post">
+                <div class="input-box">
+                    <input type="date" name="data_inicio" required>
+                    <label>Data de Início:</label>
+                </div>
+                <div class="input-box">
+                    <input type="date" name="data_fim" required>
+                    <label>Data de Término:</label>
+                </div>
+                <div class="input-box">
+                    <input type="text" name="descricao" required>
+                    <label>Descrição da Eleição:</label>
+                </div>
+                <button type="submit" class="btn" name="salvar">Salvar</button>
+            </form>
+        </div>
+    </div>
+
+</main>
+
+    <script>
+
+        var input = document.getElementById("pesquisa");
+
+        var tabela = document.getElementById("tabela");
+        var rows = tabela.getElementsByTagName("tr");
+
+        function filtrarTabela() {
+
+            var filtro = input.value.toLowerCase();
+
+            for (var i = 0; i < rows.length; i++) {
+                var row = rows[i];
+                var rowData = row.textContent.toLowerCase();
+
+
+                if (rowData.indexOf(filtro) > -1) {
+                    row.style.display = "";
+                } else {
+                    row.style.display = "none";
+                }
+            }
+        }
+
+        input.addEventListener("input", filtrarTabela);
+
+        // Função para obter os dados dos candidatos do PHP
+        function obterEleicoes() {
+            // Faz uma requisição AJAX para o arquivo PHP que retorna os dados dos candidatos
+            var xhr = new XMLHttpRequest();
+            xhr.open("GET", "../back-end/consultar_eleicoes.php", true);
+            xhr.onreadystatechange = function () {
+                if (xhr.readyState == 4 && xhr.status == 200) {
+                    // Quando os dados forem retornados com sucesso, converte a resposta para JSON
+                    var eleicoes = JSON.parse(xhr.responseText);
+                    // Chama a função para gerar as linhas da tabela com os dados dos candidatos
+                    gerarLinhasTabela(eleicoes);
+                }
+            };
+            xhr.send();
+        }
+
+        // Chama a função para obter os dados dos candidatos ao carregar a página
+        window.onload = obterEleicoes;
+
+
+        // Função para gerar as linhas da tabela
+        function gerarLinhasTabela(eleicoes) {
+            var tabelaBody = document.querySelector('#tabela tbody');
+
+            // Limpa o conteúdo atual da tabela
+            tabelaBody.innerHTML = '';
+
+            // Itera sobre os candidatos e cria uma linha para cada um
+            eleicoes.forEach(function (eleicao) {
+                var tr = document.createElement('tr');
+                var tdIdEleicao = document.createElement('td');
+                tdIdEleicao.textContent = eleicao.id_eleicao;
+                var tdDataInicio = document.createElement('td');
+                tdDataInicio.textContent = eleicao.data_inicio;
+                var tdDataFim = document.createElement('td');
+                tdDataFim.textContent = eleicao.data_fim;
+                var tdDescricao = document.createElement('td');
+                tdDescricao.textContent = eleicao.descricao;
+                var tdStatus = document.createElement('td');
+                tdStatus.textContent = eleicao.status;
+                var tdBotoes = document.createElement('td');
+                var btnEditar = document.createElement('button');
+                btnEditar.textContent = 'Editar';
+                btnEditar.classList.add('editar'); // Adiciona a classe 'editar'
+                var btnExcluir = document.createElement('button');
+                btnExcluir.textContent = 'Excluir';
+                btnExcluir.classList.add('excluir'); // Adiciona a classe 'excluir'
+
+                // Adiciona os tooltips aos botões
+                var tooltipEditar = document.createElement('span');
+                tooltipEditar.textContent = 'Editar eleição';
+                tooltipEditar.classList.add('tooltip');
+                btnEditar.appendChild(tooltipEditar);
+
+                var tooltipExcluir = document.createElement('span');
+                tooltipExcluir.textContent = 'Excluir eleição';
+                tooltipExcluir.classList.add('tooltip');
+                btnExcluir.appendChild(tooltipExcluir);
+
+                // Adiciona os botões à célula de ações
+                tdBotoes.appendChild(btnEditar);
+                tdBotoes.appendChild(btnExcluir);
+
+                // Adiciona as células à linha
+                tr.appendChild(tdIdEleicao);
+                tr.appendChild(tdDataInicio);
+                tr.appendChild(tdDataFim);
+                tr.appendChild(tdDescricao);
+                tr.appendChild(tdStatus);
+                tr.appendChild(tdBotoes);
+
+                // Adiciona a linha à tabela
+                tabelaBody.appendChild(tr);
+            });
+
+
+        }
+
+
+        // Função para exibir o formulário de cadastro de candidatos ao clicar no botão "Adicionar Candidato"
+        const btnAddEleicao = document.querySelector('.add-button');
+        const wrapperEleicao = document.querySelector('.wrapperEleicao');
+
+        btnAddEleicao.addEventListener('click', function () {
+            wrapperEleicao.classList.add('active-popup');
+        });
+
+        const iconCloseEleicao = document.querySelector('.icon-closeEleicao');
+
+        iconCloseEleicao.addEventListener('click', function () {
+            wrapperEleicao.classList.remove('active-popup');
+        });
+
+
+        // Adiciona um evento de clique nos botões de edição
+        document.addEventListener('click', function (event) {
+            // Verifica se o botão clicado é o botão de edição
+            if (event.target.classList.contains('editar')) {
+                // Obtém a linha da tabela onde o botão foi clicado
+                var row = event.target.closest('tr');
+                // Chama a função para exibir o formulário de edição
+                exibirFormularioEdicao(row);
+            }
+        });
+
+        function exibirFormularioEdicao(row) {
+            var cells = row.querySelectorAll('td');
+
+            // Obtém o nome do candidato
+            var dataInicio = cells[1].textContent;
+            var dataFim = cells[2].textContent;
+            var descricao = cells[3].textContent;
+
+            // Cria o campo de entrada para o nome do candidato
+            cells[1].innerHTML = '<input type="text" value="' + dataInicio + '">';
+            cells[2].innerHTML = '<input type="text" value="' + dataFim + '">';
+            cells[3].innerHTML = '<input type="text" value="' + descricao + '">';
+
+
+
+
+            // Substitui o botão "Editar" pelo botão "Salvar"
+            cells[5].innerHTML = '<button class="salvar">Salvar</button>';
+        }
+
+
+        document.addEventListener('click', function (event) {
+            if (event.target.classList.contains('salvar')) {
+                var row = event.target.closest('tr');
+                var idEleicao = row.querySelector('td:nth-child(1)').textContent;
+                var dataInicio = row.querySelector('td:nth-child(2) input').value;
+                var dataFim = row.querySelector('td:nth-child(3) input').value;
+                var descricao = row.querySelector('td:nth-child(4) input').value;
+                var status = row.querySelector('td:nth-child(4) input').textContent;
+
+
+                atualizarEleicao(idEleicao, dataInicio, dataFim, descricao, status);
+            }
+        });
+
+        function atualizarEleicao(idEleicao, dataInicio, dataFim, descricao, status) {
+            var formData = new FormData();
+            formData.append('id_eleicao', idEleicao);
+            formData.append('data_inicio', dataInicio);
+            formData.append('data_fim', dataFim);
+            formData.append('descricao', descricao);
+            formData.append('status', status);
+
+            var xhr = new XMLHttpRequest();
+            xhr.open("POST", "../back-end/actualizar_eleicao.php", true);
+            xhr.onload = function () {
+                if (xhr.status == 200) {
+                    var response = JSON.parse(xhr.responseText);
+                    if (response.success) {
+                        obterEleicoes();
+                    } else {
+                        alert("Erro ao actualizar a eleição: " + response.message);
+                    }
+                } else {
+                    alert("Erro ao processar a requisição.");
+                }
+            };
+            xhr.send(formData);
+        }
+
+        // Adiciona um evento de clique nos botões de exclusão
+        document.addEventListener('click', function (event) {
+            if (event.target.classList.contains('excluir')) {
+                // Obtém a linha da tabela onde o botão foi clicado
+                var row = event.target.closest('tr');
+                // Chama a função para excluir o candidato
+                deletarEleicao(row);
+            }
+        });
+
+        function deletarEleicao(row) {
+            // Obtém o código do candidato da primeira célula da linha
+            var idEleicao = row.querySelector('td:nth-child(1)').textContent;
+
+            // Envia uma requisição AJAX para o arquivo PHP que irá lidar com a exclusão do candidato
+            var xhr = new XMLHttpRequest();
+            xhr.open("POST", "../back-end/deletar_eleicao.php", true);
+            xhr.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
+            xhr.onreadystatechange = function () {
+                if (xhr.readyState == 4 && xhr.status == 200) {
+                    var response = JSON.parse(xhr.responseText);
+                    if (response.success) {
+                        // Remove a linha da tabela
+                        row.remove();
+                    } else {
+                        alert("Erro ao excluir a eleição: " + response.message);
+                    }
+                }
+            };
+            xhr.send("id_eleicao=" + idEleicao);
+        }
+
+
+
+    </script>
+
+
+</body>
+
+</html>
